@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patsnap Analytics Onboarding</title>
+<style>
+  :root{
+    --blue:#0A3DFF; --green:#0FCC7A; --navy:#202042;
+    --lavender:#D0D8FC; --mint:#D6F0ED; --lightgreen:#DDFCC7; --paper:#EDEDE8;
+    --hl-blue:#599DFE; --hl-lime:#C8F520; --hl-yellow:#FDF757; --hl-orange:#FE8C4D;
+    --ink:#202042; --muted:#5a5a72; --line:rgba(32,32,66,.12); --white:#ffffff;
+    --grad:linear-gradient(110deg,var(--blue) 0%,#1b63e0 45%,var(--green) 100%);
+    --radius:18px;
+    --font:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{font-weight:500;letter-spacing:-.01em;margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:400;font-size:20px;letter-spacing:-.02em}
+  .logo svg{display:block}
+  .logo.light{color:#fff}
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(237,237,232,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .bar .back{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:var(--font);color:var(--ink);display:none;align-items:center;gap:6px}
+  .bar .back:hover{border-color:var(--blue);color:var(--blue)}
+  .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:64px 0 72px}
+  .hero .field{position:absolute;inset:0;pointer-events:none;opacity:.10;background:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDMuNTggMjUyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZGJkYmRiOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTA0LDEyNi4yN2MuNDEsNjUuNjEtNTUuNDQsMTI1LjU0LTEyMS45OSwxMjUuNjktMjcuMDQuNzQtNTMuNTktNy4wMS03NS4zMS0yMi43NS00Mi41Ni0zMS4yNC01My4wNi04NS4yOC0xMTYuNDQtODkuNDgtMjIuNTgtMi41Ny00Ny41NiwzLjQzLTY0Ljg4LDE3LjEzLTEzLjIzLDkuNDktMjQuMTYsMjAuNTMtMzguNiwyNi44M0M0OC4wNCwyMDEuMjgtLjksMTcyLjI5LjAxLDEyNmMtLjg1LTQ2LjI5LDQ3Ljk0LTc1LjMxLDg2LjcyLTU3LjY4LDE0LjQ2LDYuMywyNS40LDE3LjMzLDM4LjYsMjYuODMsMTcuMzQsMTMuNyw0Mi4zLDE5LjcsNjQuODgsMTcuMTMsNjMuNDEtNC4yLDczLjg3LTU4LjI0LDExNi40NC04OS40OEMzMjguMzksNy4wMywzNTQuOTYtLjY5LDM4MS45OC4wNWM2Ni41NS4xNSwxMjIuNDYsNjAuMDUsMTIxLjk5LDEyNS42OXYuNTZsLjAzLS4wM1oiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMDMuNzYsMTI1LjdjLS4xOCw0Ni4yNCw0My44NCw4Mi4wMiw4OS4yNyw3Mi41LDQ4LjM5LTkuMjUsNTcuNjUtNjUuNDUsMTA3LjE5LTYzLjEzLDEwLjc4LjA5LDIyLjI0LDMuMzIsMzAuNTksOS4wNSw3LjE3LDQuNjcsMTIuNzIsMTAuMTYsMTkuOTIsMTMuNzIsMjMuMzksMTIuMTMsNTMuNi01LjY0LDUyLjgzLTMyLjk5LjQxLTI2LTI3LjkyLTQzLjY1LTUwLjk1LTMzLjI1LTEyLjI1LDUuNDYtMTkuODMsMTUuODYtMzMuMjYsMjAuMy0xNS4xMyw1LjI5LTMzLjY0LDQuMjktNDcuODYtMy4xMS0yNS4wOS0xMy4wNy0zNi41Mi00MC4xLTYzLjQ0LTUyLjAyLTQ4LjMxLTIxLjU5LTEwNC44NywxNS42My0xMDQuMzEsNjcuODN2MS4xNWwuMDMtLjAzWiIvPgo8L3N2Zz4=") no-repeat right -120px center/auto 145%}
+  .hero-inner{position:relative;z-index:2;max-width:760px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:600;color:var(--green);margin-bottom:18px}
+  .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:500}
+  .hero h1 .accent{background:linear-gradient(90deg,var(--green),var(--hl-blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:clamp(15px,1.6vw,18px);color:#c8cbe0;margin-top:18px;max-width:560px}
+  .hero-note{margin-top:20px;padding-left:16px;border-left:3px solid var(--green);color:#e7e9f3;font-size:clamp(14px,1.45vw,16px);max-width:560px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:44px 0 18px;flex-wrap:wrap;gap:8px}
+  .section-head h2{font-size:22px}
+  .section-head .count{font-size:13px;color:var(--muted)}
+  .cat-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:34px 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;position:relative;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;display:flex;flex-direction:column;min-height:158px}
+  .card.active{cursor:pointer}
+  .card.active:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(32,32,66,.4);border-color:transparent}
+  .card .swatch{width:34px;height:34px;border-radius:10px;margin-bottom:16px;flex:none}
+  .card h3{font-size:18px}
+  .card .desc{font-size:13.5px;color:var(--muted);margin-top:6px;flex:1}
+  .card .foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between}
+  .badge{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .badge.ready{background:var(--lightgreen);color:#0a6b3f}
+  .badge.soon{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+  .card .go{font-size:14px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:5px}
+  .card.soon{opacity:.72}
+  .view{display:none}
+  .view.show{display:block}
+  .module-hero{background:var(--grad);color:#fff;padding:48px 0 44px;position:relative;overflow:hidden}
+  .module-hero .field{position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDMuNTggMjUyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZGJkYmRiOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTA0LDEyNi4yN2MuNDEsNjUuNjEtNTUuNDQsMTI1LjU0LTEyMS45OSwxMjUuNjktMjcuMDQuNzQtNTMuNTktNy4wMS03NS4zMS0yMi43NS00Mi41Ni0zMS4yNC01My4wNi04NS4yOC0xMTYuNDQtODkuNDgtMjIuNTgtMi41Ny00Ny41NiwzLjQzLTY0Ljg4LDE3LjEzLTEzLjIzLDkuNDktMjQuMTYsMjAuNTMtMzguNiwyNi44M0M0OC4wNCwyMDEuMjgtLjksMTcyLjI5LjAxLDEyNmMtLjg1LTQ2LjI5LDQ3Ljk0LTc1LjMxLDg2LjcyLTU3LjY4LDE0LjQ2LDYuMywyNS40LDE3LjMzLDM4LjYsMjYuODMsMTcuMzQsMTMuNyw0Mi4zLDE5LjcsNjQuODgsMTcuMTMsNjMuNDEtNC4yLDczLjg3LTU4LjI0LDExNi40NC04OS40OEMzMjguMzksNy4wMywzNTQuOTYtLjY5LDM4MS45OC4wNWM2Ni41NS4xNSwxMjIuNDYsNjAuMDUsMTIxLjk5LDEyNS42OXYuNTZsLjAzLS4wM1oiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMDMuNzYsMTI1LjdjLS4xOCw0Ni4yNCw0My44NCw4Mi4wMiw4OS4yNyw3Mi41LDQ4LjM5LTkuMjUsNTcuNjUtNjUuNDUsMTA3LjE5LTYzLjEzLDEwLjc4LjA5LDIyLjI0LDMuMzIsMzAuNTksOS4wNSw3LjE3LDQuNjcsMTIuNzIsMTAuMTYsMTkuOTIsMTMuNzIsMjMuMzksMTIuMTMsNTMuNi01LjY0LDUyLjgzLTMyLjk5LjQxLTI2LTI3LjkyLTQzLjY1LTUwLjk1LTMzLjI1LTEyLjI1LDUuNDYtMTkuODMsMTUuODYtMzMuMjYsMjAuMy0xNS4xMyw1LjI5LTMzLjY0LDQuMjktNDcuODYtMy4xMS0yNS4wOS0xMy4wNy0zNi41Mi00MC4xLTYzLjQ0LTUyLjAyLTQ4LjMxLTIxLjU5LTEwNC44NywxNS42My0xMDQuMzEsNjcuODN2MS4xNWwuMDMtLjAzWiIvPgo8L3N2Zz4=") no-repeat right -90px center/auto 150%}
+  .module-hero-inner{position:relative;z-index:2}
+  .tier-tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .module-hero h1{font-size:clamp(26px,3.6vw,40px)}
+  .module-hero .lede{color:rgba(255,255,255,.9);max-width:620px;margin-top:12px;font-size:16px}
+  .module-hero .help-row{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+  .pill:hover{background:rgba(255,255,255,.28);text-decoration:none}
+  .progress-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:-30px auto 0;position:relative;z-index:5;box-shadow:0 18px 40px -26px rgba(32,32,66,.45)}
+  .progress-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .progress-top .stat{font-size:14px;color:var(--muted)}
+  .progress-top .stat b{color:var(--ink);font-size:15px}
+  .reset{font-size:13px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-family:var(--font);color:var(--muted)}
+  .reset:hover{color:var(--blue);border-color:var(--blue)}
+  .chain{display:flex;align-items:center;margin-top:18px;width:100%}
+  .chain .node{width:24px;height:24px;border-radius:50%;flex:none;background:var(--paper);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);transition:all .25s ease;cursor:pointer}
+  .chain .node.done{background:var(--green);border-color:var(--green);color:#fff}
+  .chain .node.partial{background:var(--hl-blue);border-color:var(--hl-blue);color:#fff}
+  .chain .link{height:3px;flex:1;background:var(--line);border-radius:2px;transition:background .25s ease}
+  .chain .link.done{background:var(--green)}
+  .completion{margin:20px auto 0;background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px 24px;display:none;align-items:center;gap:16px}
+  .completion.show{display:flex}
+  .completion .tro{font-size:30px}
+  .completion h4{font-size:17px;margin-bottom:3px}
+  .completion p{margin:0;color:#c8cbe0;font-size:14px}
+  .completion a{color:var(--hl-lime)}
+  .steps{margin:26px auto 60px}
+  .step{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+  .step-head{display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;user-select:none}
+  .step-num{width:34px;height:34px;border-radius:50%;flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;transition:background .25s ease}
+  .step.complete .step-num{background:var(--green)}
+  .step-title{flex:1}
+  .step-title h3{font-size:18px}
+  .step-title .sub{font-size:13px;color:var(--muted)}
+  .step-meta{display:flex;align-items:center;gap:12px}
+  .mini-count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .chev{transition:transform .25s ease;color:var(--muted)}
+  .step.open .chev{transform:rotate(180deg)}
+  .step-body{display:none;padding:0 22px 22px;border-top:1px solid var(--line);margin-top:-1px}
+  .step.open .step-body{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .body-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:20px 0 10px}
+  .task{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .task:last-child{border-bottom:none}
+  .task input{appearance:none;-webkit-appearance:none;width:21px;height:21px;flex:none;margin-top:2px;border:2px solid var(--line);border-radius:6px;cursor:pointer;position:relative;background:#fff;transition:all .15s ease}
+  .task input:checked{background:var(--green);border-color:var(--green)}
+  .task input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .task label{font-size:15px;cursor:pointer}
+  .task .ex{color:var(--muted);font-size:13px}
+  .task.locked{opacity:.55}
+  .task.locked input{cursor:not-allowed;background:var(--paper)}
+  .lock-tag{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--hl-yellow);color:#5a4a00;padding:2px 7px;border-radius:5px;margin-left:8px;vertical-align:middle}
+  .tip{background:var(--lightgreen);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:14px;display:flex;gap:10px}
+  .tip b{color:#0a6b3f}
+  .tip .ic{flex:none}
+  .resources{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .res-icon{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:500;background:#fff;color:var(--ink);cursor:pointer;font-family:var(--font);line-height:1}
+  .res-icon:hover{border-color:var(--blue);text-decoration:none}
+  .res-icon.tip-toggle.active{background:var(--lightgreen);border-color:var(--green)}
+  .tip-panel{display:none}
+  .tip-panel.show{display:flex}
+  .q-toggle{display:inline-flex;align-items:center;gap:8px;background:none;border:none;font-family:var(--font);font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;padding:0}
+  .q-toggle:hover{color:var(--blue)}
+  .q-content{display:none}
+  .q-content.show{display:block}
+  .homework{background:var(--mint);border-radius:12px;padding:16px 18px;margin-top:16px}
+  .homework .body-label{margin-top:0;color:#0a5f6b}
+  .homework p{margin:0;font-size:14.5px}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .res{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:500;background:#fff}
+  .res:hover{border-color:var(--blue);text-decoration:none}
+  .res.video{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .res.video:hover{background:#2c2c52}
+  .quiz{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .quiz .q{font-weight:500;display:flex;gap:8px}
+  .quiz .qmark{color:var(--blue);font-weight:700}
+  .reveal{margin-top:10px;font-size:13px;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--font);color:var(--blue)}
+  .reveal:hover{background:var(--lavender)}
+  .answer{display:none;margin-top:10px;font-size:14px;color:var(--ink);background:var(--lavender);border-radius:10px;padding:12px 14px}
+  .answer.show{display:block;animation:fade .2s ease}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .opt{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:var(--font);font-size:14px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+  .opt:not(.done):hover{border-color:var(--blue)}
+  .opt.done{cursor:default}
+  .opt.correct{background:var(--lightgreen);border-color:var(--green);color:#0a6b3f;font-weight:500}
+  .opt.wrong{background:#fde3e3;border-color:#e07a7a;color:#a12626}
+  .upsell{margin-top:16px;background:var(--lavender);border:1px solid #b9c4f5;border-radius:12px;padding:13px 16px;font-size:13.5px}
+  .upsell a{font-weight:500}
+  .upsell-note{margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .editnote{background:#fff;border:1px dashed var(--hl-orange);border-radius:12px;padding:14px 18px;margin:22px auto;font-size:13.5px;color:var(--muted)}
+  .editnote b{color:var(--hl-orange)}
+  footer{background:var(--navy);color:#9a9ab8;padding:34px 0;font-size:13px;margin-top:40px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  @media(max-width:600px){.chain .node{width:20px;height:20px;font-size:10px}.step-meta .mini-count{display:none}.hero{padding:46px 0 54px}}
+  .logo img{height:26px;width:auto;display:block}
+  @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .hero-inner{animation:riseIn .6s ease both}
+  .card{animation:riseIn .5s ease both}
+  .grid .card:nth-child(2){animation-delay:.07s}
+  .module-hero-inner{animation:riseIn .55s ease both}
+  .step{animation:riseIn .45s ease both}
+  .step-head{transition:background .15s ease}
+  .step-head:hover{background:var(--paper)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <span class="logo" id="brandLogo"></span>
+    <button class="back" id="backBtn">&larr; Back</button>
+  </div>
+</header>
+
+<section class="view show" id="storefront">
+  <div class="hero">
+    <div class="field" id="heroField"></div>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Patsnap onboarding</div>
+      <h1>Learn Patsnap Analytics, <span class="accent">at your own pace.</span></h1>
+      <p class="hero-note">We've found that users who complete these steps get up to speed more quickly and feel more confident using the platform.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Choose your product</h2>
+    </div>
+    <div id="catalog"></div>
+  </div>
+</section>
+
+<section class="view" id="module">
+  <div class="module-hero">
+    <div class="field" id="modField"></div>
+    <div class="wrap module-hero-inner">
+      <span class="tier-tag" id="modTier"></span>
+      <h1 id="modTitle"></h1>
+      <p class="lede" id="modLede"></p>
+      <div class="help-row">
+        <a class="pill" id="helpCenter" target="_blank" rel="noopener">📚 Help Center</a>
+        <a class="pill" id="webinarLink" target="_blank" rel="noopener">🎬 Live &amp; recorded webinars</a>
+        <a class="pill" href="mailto:help@patsnap.com">✉️ help@patsnap.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="progress-card">
+      <div class="progress-top">
+        <div class="stat"><b id="pctDone">0%</b> complete &nbsp;·&nbsp; <span id="tasksDone">0</span> of <span id="tasksTotal">0</span> tasks done</div>
+        <button class="reset" id="resetBtn">Reset my progress</button>
+      </div>
+      <div class="chain" id="chain"></div>
+    </div>
+    <div class="completion" id="completion">
+      <span class="tro">🏆</span>
+      <div>
+        <h4>You've finished the core onboarding.</h4>
+        <p>Nice work. Want to go further? Explore the <a id="advLink" target="_blank" rel="noopener">advanced webinars</a> for deeper workflows.</p>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo light" id="footLogo"></span>
+    <span>Questions? help@patsnap.com</span>
+  </div>
+</footer>
+
+<script>
+var LOGO_DARK='<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTMyMC4xMSAyNTEiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aCk7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogIzBhM2RmZjsKICAgICAgfQoKICAgICAgLmNscy0yLCAuY2xzLTMsIC5jbHMtNCwgLmNscy01IHsKICAgICAgICBzdHJva2Utd2lkdGg6IDBweDsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICB9CgogICAgICAuY2xzLTYgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC0xKTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjMDAwOwogICAgICB9CgogICAgICAuY2xzLTUgewogICAgICAgIGZpbGw6ICMwZmNjN2E7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoIj4KICAgICAgPHJlY3QgY2xhc3M9ImNscy0zIiB3aWR0aD0iMTMyMC4wNyIgaGVpZ2h0PSIyNTEiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTEiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTMiIHg9Ii43NCIgd2lkdGg9IjYwMy42IiBoZWlnaHQ9IjI1MC4yNSIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgY2xhc3M9ImNscy0xIj4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xMDk1Ljk0LDgxLjA2Yy01LjE3LTIuNzItMTEuMDItNC4xLTE3LjU3LTQuMS04LjksMC0xNS42NiwxLjctMjAuMjQsNS4wNy00LjI5LDMuMTYtNy40MSw2LjY1LTkuMzUsMTAuNDktLjIzLjUtLjczLjc5LTEuMjYuNzloLS4xOGMtLjc5LDAtMS40NC0uNjQtMS40NC0xLjQ0di0xMS45OGMwLS43My0uNTgtMS4zNS0xLjM1LTEuMzVoLTExLjA1Yy0uNzMsMC0xLjM1LjU5LTEuMzUsMS4zNXY4NC4yOGMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxMS40Yy43NCwwLDEuMzYtLjU5LDEuMzYtMS4zNXYtNDIuMzljMC0xMC43OCwyLjY0LTE4Ljg5LDcuOTMtMjQuMzQsNS4yOS01LjQ1LDEyLjE2LTguMTcsMjAuNi04LjE3LDcuMzcsMCwxMy4yMiwxLjk2LDE3LjU3LDUuODYsNC4zNSwzLjkzLDYuNDksMTAuMTksNi40OSwxOC44NHY1MC4yMWMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxMS40Yy43NCwwLDEuMzUtLjU5LDEuMzUtMS4zNXYtNTEuMjljMC03LjgyLTEuNTUtMTQuNDEtNC42NC0xOS43NS0zLjA4LTUuMzMtNy4yMy05LjM3LTEyLjQtMTIuMWwuMDMuMDNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTk5OS42NSwxMTkuOTNjLTQuOTQtMS44NS0xMC40OS0zLjI4LTE2LjY5LTQuMzZsLTcuMzItMS4yM2MtNS40Ny0uOTQtOS44NC0yLjQtMTMuMS00LjM2LTMuMjYtMS45Ni00LjkxLTUuMDEtNC45MS05LjE3czEuNzMtNy41LDUuMTctOS43LDguMTQtMy4yOCwxNC4xLTMuMjgsMTAuOTMsMS4yOSwxNC45OCwzLjgxYzIuOTEsMS44NSw1LjExLDUuNDUsNS41Miw4LjcuMDkuNjcuNjUsMS4xNywxLjMyLDEuMTdoMTEuMzJjLjc5LDAsMS40My0uNywxLjM1LTEuNDktLjY1LTUuODYtNC44OC0xMy4xOC0xMC41Mi0xNy4yOC02LjExLTQuNDUtMTQuMTQtNi42OC0yMy45OC02LjY4cy0xOC4wMSwyLjItMjQuMDcsNi41OWMtNi4wNSw0LjM5LTkuMTEsMTAuNDktOS4xMSwxOC4zMSwwLDUuMjEsMS4zNSw5LjU1LDQuMTEsMTIuOTgsMi43MywzLjQzLDYuNDEsNi4xNSwxMS4wNSw4LjE3LDQuNjQsMi4wMiw5Ljc2LDMuNDksMTUuMzQsNC40NWw3LjMyLDEuMjNjNi4yOSwxLjE3LDExLjI1LDIuNywxNC45LDQuNTQsMy42MiwxLjg1LDUuNDQsNS4wMSw1LjQ0LDkuNTJzLTEuOTEsNy44OC01LjcsMTAuNDljLTMuODIsMi42MS04Ljk5LDMuOTMtMTUuNTEsMy45My00LjQxLDAtOC41Mi0uNjctMTIuNC0yLjA1LTMuODgtMS4zNS03LjExLTMuNjYtOS43My02Ljk0LTEuOTctMi40My0zLjQ0LTUuNi00LjQ3LTkuNC0uMTUtLjU5LS42OC0xLTEuMjktMWgtMTEuMzdjLS44MiwwLTEuNDcuNzMtMS4zMiwxLjU1LDEuNzMsOS45OSw2LjE0LDE3LjM0LDEzLjIyLDIyLjA5LDcuNDMsNC45OCwxNi41NCw3LjQ3LDI3LjM5LDcuNDdzMTkuMjItMi4zMiwyNS41OS02Ljk0YzYuMzUtNC42Myw5LjU1LTExLjE5LDkuNTUtMTkuNzQsMC01LjU3LTEuNDctMTAuMDgtNC4zNy0xMy41MS0yLjkxLTMuNDMtNi44NS02LjA2LTExLjc5LTcuOTFsLS4wMy4wNloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNOTI4LjE0LDc4LjU3aC0yNC4xMnYtMjcuMTljMC0uNzMtLjU5LTEuMzUtMS4zNS0xLjM1aC0xMS40Yy0uNzMsMC0xLjM1LjU5LTEuMzUsMS4zNXYyNy4xOWgtMTYuMWMtLjczLDAtMS4zNS41OS0xLjM1LDEuMzV2OS41OGMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxNi4xdjU0Ljg0YzAsMTAuOTYsOC45LDE5Ljg2LDE5LjkyLDE5Ljg2aDE3LjQ1Yy43MywwLDEuMzUtLjU5LDEuMzUtMS4zNXYtOS40YzAtLjczLS41OS0xLjM1LTEuMzUtMS4zNWgtMjAuODljLS42NSwwLTEuMjMtLjI2LTEuNjctLjctLjQ0LS40NC0uNzEtMS4wNi0uNzEtMS42N3YtNjAuMmgyNC4xMmMuNzMsMCwxLjM1LS41OSwxLjM1LTEuMzV2LTkuNThjMC0uNzMtLjU5LTEuMzUtMS4zNS0xLjM1di0uMDNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTEzMTQuNDYsOTYuOTFjLTMuNzMtNi42NS04LjcyLTExLjc4LTE0Ljk4LTE1LjM4LTYuMjMtMy42LTEzLjExLTUuNDItMjAuNi01LjQyLTIyLjMzLDAtMzAuMDYsMTIuNjgtMzEuNywxNi4wNS0uMjQuNS0uNzcuODItMS4zMi44MmgtLjA5Yy0uODMsMC0xLjQ3LS42NC0xLjQ3LTEuNDZ2LTExLjZjMC0uNzMtLjU5LTEuMzUtMS4zNS0xLjM1aC0xMS4wNWMtLjc0LDAtMS4zNS41OS0xLjM1LDEuMzV2MTE5LjgyYzAsLjczLjU4LDEuMzUsMS4zNSwxLjM1aDExLjRjLjczLDAsMS4zNS0uNTksMS4zNS0xLjM1di00Ni40M2MwLS44Mi42NS0xLjQ2LDEuNDctMS40Ni41MywwLDEuMDMuMjksMS4yOS43NiwxLjc3LDMuMTksOS45NiwxNS40NCwzMS41LDE1LjQ0LDcuNjEsMCwxNC41NS0xLjc5LDIwLjc3LTUuMzMsNi4yMy0zLjU0LDExLjItOC43LDE0LjktMTUuNDcsMy42Ny02Ljc3LDUuNTMtMTQuNzYsNS41My0yMy45OXYtMi4zMWMwLTkuMzgtMS44OS0xNy4zNy01LjYyLTIzLjk5bC0uMDMtLjAzWk0xMzA1LjYyLDEyNC4wOWMwLDEwLjMxLTQuNzMsMzEuNDYtMzAuNSwzMS40Ni0yMi4zLDAtMjkuODItMTkuMDctMjkuODItMzIuNzJ2LTEuNjFjMC0xMy42NSw3LjUyLTMyLjcyLDI5LjgyLTMyLjcyLDI1Ljc3LDAsMzAuNSwyMS4xNSwzMC41LDMxLjQ2djQuMTNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTc0Ni4xNCw4MS41M2MtNi4yMy0zLjYtMTMuMS01LjQyLTIwLjYtNS40Mi0yMi4zMywwLTMwLjA2LDEyLjY4LTMxLjcsMTYuMDUtLjI0LjUtLjc2LjgyLTEuMzIuODJoLS4wOWMtLjgyLDAtMS40Ny0uNjQtMS40Ny0xLjQ2di0xMS42YzAtLjczLS41OS0xLjM1LTEuMzUtMS4zNWgtMTEuMDVjLS43MywwLTEuMzUuNTktMS4zNSwxLjM1djExOS44MmMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxMS40Yy43MywwLDEuMzUtLjU5LDEuMzUtMS4zNXYtNDYuNDNjMC0uODIuNjUtMS40NiwxLjQ3LTEuNDYuNTMsMCwxLjAzLjI5LDEuMjkuNzYsMS43NiwzLjE5LDkuOTYsMTUuNDQsMzEuNSwxNS40NCw3LjYxLDAsMTQuNTQtMS43OSwyMC43Ny01LjMzLDYuMjMtMy41NCwxMS4yLTguNywxNC45LTE1LjQ3LDMuNjctNi43Nyw1LjUyLTE0Ljc2LDUuNTItMjMuOTl2LTIuMzFjMC05LjM4LTEuODgtMTcuMzctNS42MS0yMy45OS0zLjczLTYuNjUtOC43My0xMS43OC0xNC45OC0xNS4zOGwtLjAzLS4wM1pNNzUyLjI4LDEyNC4wOWMwLDEwLjMxLTQuNzMsMzEuNDYtMzAuNSwzMS40Ni0yMi4zLDAtMjkuODItMTkuMDctMjkuODItMzIuNzJ2LTEuNjFjMC0xMy42NSw3LjUyLTMyLjcyLDI5LjgyLTMyLjcyLDI1Ljc3LDAsMzAuNSwyMS4xNSwzMC41LDMxLjQ2djQuMTNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTg2Ni41MiwxNTMuNTFoLTYuODVjLS45NywwLTEuNzMtLjc5LTEuNzMtMS43M2wuMTgtNDMuMThjMC0xMC40OS0zLjExLTE4LjYzLTkuMzQtMjQuNDMtNi4yMy01LjgtMTQuOTYtOC42Ny0yNi4yMS04LjY3LTcuMzIsMC0xMy41NSwxLjIzLTE4Ljc1LDMuNjYtNS4yLDIuNDYtOS4zNyw1LjY4LTEyLjQ5LDkuNjctMi44OCwzLjcyLTUuNTIsOC44NS02LjY0LDE0LjM1LS4xNS42Ny40MSwxLjI5LDEuMDksMS4yOWwxMS44NC0uMDljLjQ3LDAsLjg1LS4yOSwxLjAzLS43MywxLjU2LTQuNDIsMy45Ny04LjA2LDcuMjMtMTAuODcsMy45NC0zLjQsOS40Ni01LjEsMTYuNTEtNS4xczEyLjYsMS43OSwxNi4yNSw1LjM2YzMuNjQsMy41Nyw1LjQ2LDguNDcsNS40NiwxNC42OHY2LjQ0aC0yOS42MmMtNi4yMywwLTExLjg0LDEtMTYuODcsMi45Ni01LjAyLDEuOTYtOC45Niw0Ljg5LTExLjg0LDguNzYtMi44OCwzLjg3LTQuMzIsOC43OS00LjMyLDE0Ljc2czEuNDQsMTAuODEsNC4zMiwxNC44NWMyLjg4LDQuMDcsNi44Miw3LjE1LDExLjg0LDkuMzIsNS4wMywyLjE3LDEwLjU4LDMuMjIsMTYuNjksMy4yMnMxMS4wOC0uNzksMTQuOS0yLjRjMy44Mi0xLjYxLDYuODUtMy42Myw5LjA4LTYuMDksMi0yLjIsMy42MS00LjM0LDQuODgtNi4zOS4yNy0uNDQuNzEtLjY3LDEuMjEtLjY3LjczLDAsMS4zNS41MywxLjQxLDEuMjYuNjUsNi42Miw2LjIzLDExLjgxLDEzLjA1LDExLjgxaDcuN2MuNjIsMCwxLjA5LS41LDEuMDktMS4wOHYtOS44MWMwLS42Mi0uNS0xLjA4LTEuMDktMS4wOHYtLjA2Wk04NDQuMTMsMTI3LjU1YzAsOC45My0yLjYxLDE1LjkxLTcuODIsMjAuODYtNS4yLDQuOTUtMTEuOTksNy40NC0yMC4zOSw3LjQ0LTUuOTksMC0xMC44Ny0xLjM4LTE0LjYzLTQuMTNzLTUuNjctNi41Ni01LjY3LTExLjQ1LDEuODItOC41Niw1LjQ3LTExLjAyYzMuNjQtMi40Myw4LjI5LTMuNjYsMTMuOTMtMy42NmgyOS4wOXYxLjk2aC4wM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTIxMi41LDE1My41MWgtNC4zMmMtLjk3LDAtMS43My0uNzktMS43My0xLjczbC4xOC00My4xOGMwLTEwLjQ5LTMuMTItMTguNjMtOS4zNS0yNC40M3MtMTQuOTUtOC42Ny0yNi4yMS04LjY3Yy03LjMxLDAtMTMuNTQsMS4yMy0xOC43NywzLjY2LTUuMiwyLjQ2LTkuMzgsNS42OC0xMi40OSw5LjY3LTIuODgsMy43Mi01LjUyLDguODUtNi42NCwxNC4zNS0uMTUuNjcuNDEsMS4yOSwxLjA5LDEuMjlsMTEuODQtLjA5Yy40NywwLC44OC0uMjksMS4wMy0uNzMsMS41NS00LjQyLDMuOTYtOC4wNiw3LjIyLTEwLjg3LDMuOTQtMy40LDkuNDctNS4xLDE2LjUyLTUuMXMxMi42LDEuNzksMTYuMjUsNS4zNmMzLjY0LDMuNTcsNS40Niw4LjQ3LDUuNDYsMTQuNjh2Ni40NGgtMjkuNjJjLTYuMjMsMC0xMS44NCwxLTE2Ljg2LDIuOTYtNS4wMywxLjk2LTguOTYsNC44OS0xMS44NCw4Ljc2cy00LjMyLDguNzktNC4zMiwxNC43NiwxLjQ0LDEwLjgxLDQuMzIsMTQuODVjMi44OCw0LjA3LDYuODEsNy4xNSwxMS44NCw5LjMyLDUuMDIsMi4xNywxMC41OCwzLjIyLDE2LjY5LDMuMjJzMTEuMDctLjc5LDE0Ljg5LTIuNGMzLjgyLTEuNjEsNi44NS0zLjYzLDkuMDgtNi4wOSwyLTIuMiwzLjYyLTQuMzQsNC44OC02LjM5LjI3LS40NC43MS0uNjcsMS4yMS0uNjcuNzMsMCwxLjM1LjUzLDEuNDEsMS4yNi42NCw2LjYyLDYuMjMsMTEuODEsMTMuMDQsMTEuODFoNS4xN2MuNjIsMCwxLjA5LS41LDEuMDktMS4wOHYtOS44MWMwLS42Mi0uNS0xLjA4LTEuMDktMS4wOGwuMDMtLjA2Wk0xMTkyLjU4LDEyNy41NWMwLDguOTMtMi42MSwxNS45MS03LjgxLDIwLjg2LTUuMjEsNC45NS0xMS45OSw3LjQ0LTIwLjM3LDcuNDQtNS45OSwwLTEwLjg3LTEuMzgtMTQuNjMtNC4xM3MtNS42Ny02LjU2LTUuNjctMTEuNDUsMS44Mi04LjU2LDUuNDctMTEuMDJjMy42NC0yLjQzLDguMjgtMy42NiwxMy45Mi0zLjY2aDI5LjA5djEuOTZaIi8+CiAgICA8L2c+CiAgPC9nPgogIDxnIGNsYXNzPSJjbHMtNiI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy01IiBkPSJNNTA0LjUyLDEyNS40Yy40MSw2NS4xNS01NS40MiwxMjQuNjctMTIxLjk0LDEyNC44Mi0yNy4wMy43My01My41Ny02Ljk2LTc1LjI4LTIyLjU5LTQyLjU1LTMxLjAyLTUzLjA0LTg0LjY5LTExNi4zOS04OC44Ni0yMi41Ny0yLjU2LTQ3LjU0LDMuNDEtNjQuODUsMTcuMDEtMTMuMjIsOS40My0yNC4xNSwyMC4zOS0zOC41OCwyNi42NEM0OC43NiwxOTkuOS0uMTcsMTcxLjExLjc0LDEyNS4xNC0uMTEsNzkuMTcsNDguNjcsNTAuMzUsODcuNDIsNjcuODZjMTQuNDYsNi4yNiwyNS4zOSwxNy4yMSwzOC41OCwyNi42NCwxNy4zNCwxMy42LDQyLjI4LDE5LjU2LDY0Ljg1LDE3LjAxLDYzLjM4LTQuMTcsNzMuODQtNTcuODQsMTE2LjM5LTg4Ljg2QzMyOC45OSw2Ljk5LDM1NS41NS0uNjgsMzgyLjU1LjA2YzY2LjUyLjE1LDEyMi40MSw1OS42MywxMjEuOTQsMTI0Ljgydi41NmwuMDMtLjAzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0zMDQuNTEsMTI1LjdjLS4xOCw0Ni4yNCw0My44NCw4Mi4wMiw4OS4yNyw3Mi41LDQ4LjM5LTkuMjUsNTcuNjUtNjUuNDUsMTA3LjE5LTYzLjEzLDEwLjc4LjA5LDIyLjI0LDMuMzIsMzAuNTksOS4wNSw3LjE3LDQuNjcsMTIuNzIsMTAuMTYsMTkuOTIsMTMuNzIsMjMuMzksMTIuMTMsNTMuNi01LjY0LDUyLjgzLTMyLjk5LjQxLTI2LTI3LjkyLTQzLjY1LTUwLjk1LTMzLjI1LTEyLjI1LDUuNDYtMTkuODMsMTUuODYtMzMuMjYsMjAuMy0xNS4xMyw1LjI5LTMzLjY0LDQuMjktNDcuODctMy4xMS0yNS4wOS0xMy4wNy0zNi41Mi00MC4xLTYzLjQ0LTUyLjAyLTQ4LjMxLTIxLjU5LTEwNC44NywxNS42My0xMDQuMzEsNjcuODN2MS4xNWwuMDMtLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Patsnap">';
+var LOGO_WHITE='<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTMyMC4wNyAyNTEiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aCk7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogIzBhM2RmZjsKICAgICAgfQoKICAgICAgLmNscy0yLCAuY2xzLTMsIC5jbHMtNCwgLmNscy01IHsKICAgICAgICBzdHJva2Utd2lkdGg6IDBweDsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICB9CgogICAgICAuY2xzLTYgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC0xKTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuY2xzLTUgewogICAgICAgIGZpbGw6ICMwZmNjN2E7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoIj4KICAgICAgPHJlY3QgY2xhc3M9ImNscy0zIiB3aWR0aD0iMTMyMC4wNyIgaGVpZ2h0PSIyNTEiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTEiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTMiIHg9Ii43NCIgd2lkdGg9IjYwMy42IiBoZWlnaHQ9IjI1MC4yNSIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgY2xhc3M9ImNscy0xIj4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xMDk1Ljk0LDgxLjA2Yy01LjE3LTIuNzItMTEuMDItNC4xLTE3LjU3LTQuMS04LjksMC0xNS42NiwxLjctMjAuMjQsNS4wNy00LjI5LDMuMTYtNy40MSw2LjY1LTkuMzUsMTAuNDktLjIzLjUtLjczLjc5LTEuMjYuNzloLS4xOGMtLjc5LDAtMS40NC0uNjQtMS40NC0xLjQ0di0xMS45OGMwLS43My0uNTgtMS4zNS0xLjM1LTEuMzVoLTExLjA1Yy0uNzMsMC0xLjM1LjU5LTEuMzUsMS4zNXY4NC4yOGMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxMS40Yy43NCwwLDEuMzYtLjU5LDEuMzYtMS4zNXYtNDIuMzljMC0xMC43OCwyLjY0LTE4Ljg5LDcuOTMtMjQuMzQsNS4yOS01LjQ1LDEyLjE2LTguMTcsMjAuNi04LjE3LDcuMzcsMCwxMy4yMiwxLjk2LDE3LjU3LDUuODYsNC4zNSwzLjkzLDYuNDksMTAuMTksNi40OSwxOC44NHY1MC4yMWMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxMS40Yy43NCwwLDEuMzUtLjU5LDEuMzUtMS4zNXYtNTEuMjljMC03LjgyLTEuNTUtMTQuNDEtNC42NC0xOS43NS0zLjA4LTUuMzMtNy4yMy05LjM3LTEyLjQtMTIuMWwuMDMuMDNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTk5OS42NSwxMTkuOTNjLTQuOTQtMS44NS0xMC40OS0zLjI4LTE2LjY5LTQuMzZsLTcuMzItMS4yM2MtNS40Ny0uOTQtOS44NC0yLjQtMTMuMS00LjM2LTMuMjYtMS45Ni00LjkxLTUuMDEtNC45MS05LjE3czEuNzMtNy41LDUuMTctOS43LDguMTQtMy4yOCwxNC4xLTMuMjgsMTAuOTMsMS4yOSwxNC45OCwzLjgxYzIuOTEsMS44NSw1LjExLDUuNDUsNS41Miw4LjcuMDkuNjcuNjUsMS4xNywxLjMyLDEuMTdoMTEuMzJjLjc5LDAsMS40My0uNywxLjM1LTEuNDktLjY1LTUuODYtNC44OC0xMy4xOC0xMC41Mi0xNy4yOC02LjExLTQuNDUtMTQuMTQtNi42OC0yMy45OC02LjY4cy0xOC4wMSwyLjItMjQuMDcsNi41OWMtNi4wNSw0LjM5LTkuMTEsMTAuNDktOS4xMSwxOC4zMSwwLDUuMjEsMS4zNSw5LjU1LDQuMTEsMTIuOTgsMi43MywzLjQzLDYuNDEsNi4xNSwxMS4wNSw4LjE3LDQuNjQsMi4wMiw5Ljc2LDMuNDksMTUuMzQsNC40NWw3LjMyLDEuMjNjNi4yOSwxLjE3LDExLjI1LDIuNywxNC45LDQuNTQsMy42MiwxLjg1LDUuNDQsNS4wMSw1LjQ0LDkuNTJzLTEuOTEsNy44OC01LjcsMTAuNDljLTMuODIsMi42MS04Ljk5LDMuOTMtMTUuNTEsMy45My00LjQxLDAtOC41Mi0uNjctMTIuNC0yLjA1LTMuODgtMS4zNS03LjExLTMuNjYtOS43My02Ljk0LTEuOTctMi40My0zLjQ0LTUuNi00LjQ3LTkuNC0uMTUtLjU5LS42OC0xLTEuMjktMWgtMTEuMzdjLS44MiwwLTEuNDcuNzMtMS4zMiwxLjU1LDEuNzMsOS45OSw2LjE0LDE3LjM0LDEzLjIyLDIyLjA5LDcuNDMsNC45OCwxNi41NCw3LjQ3LDI3LjM5LDcuNDdzMTkuMjItMi4zMiwyNS41OS02Ljk0YzYuMzUtNC42Myw5LjU1LTExLjE5LDkuNTUtMTkuNzQsMC01LjU3LTEuNDctMTAuMDgtNC4zNy0xMy41MS0yLjkxLTMuNDMtNi44NS02LjA2LTExLjc5LTcuOTFsLS4wMy4wNloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNOTI4LjE0LDc4LjU3aC0yNC4xMnYtMjcuMTljMC0uNzMtLjU5LTEuMzUtMS4zNS0xLjM1aC0xMS40Yy0uNzMsMC0xLjM1LjU5LTEuMzUsMS4zNXYyNy4xOWgtMTYuMWMtLjczLDAtMS4zNS41OS0xLjM1LDEuMzV2OS41OGMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxNi4xdjU0Ljg0YzAsMTAuOTYsOC45LDE5Ljg2LDE5LjkyLDE5Ljg2aDE3LjQ1Yy43MywwLDEuMzUtLjU5LDEuMzUtMS4zNXYtOS40YzAtLjczLS41OS0xLjM1LTEuMzUtMS4zNWgtMjAuODljLS42NSwwLTEuMjMtLjI2LTEuNjctLjctLjQ0LS40NC0uNzEtMS4wNi0uNzEtMS42N3YtNjAuMmgyNC4xMmMuNzMsMCwxLjM1LS41OSwxLjM1LTEuMzV2LTkuNThjMC0uNzMtLjU5LTEuMzUtMS4zNS0xLjM1di0uMDNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTEzMTQuNDYsOTYuOTFjLTMuNzMtNi42NS04LjcyLTExLjc4LTE0Ljk4LTE1LjM4LTYuMjMtMy42LTEzLjExLTUuNDItMjAuNi01LjQyLTIyLjMzLDAtMzAuMDYsMTIuNjgtMzEuNywxNi4wNS0uMjQuNS0uNzcuODItMS4zMi44MmgtLjA5Yy0uODMsMC0xLjQ3LS42NC0xLjQ3LTEuNDZ2LTExLjZjMC0uNzMtLjU5LTEuMzUtMS4zNS0xLjM1aC0xMS4wNWMtLjc0LDAtMS4zNS41OS0xLjM1LDEuMzV2MTE5LjgyYzAsLjczLjU4LDEuMzUsMS4zNSwxLjM1aDExLjRjLjczLDAsMS4zNS0uNTksMS4zNS0xLjM1di00Ni40M2MwLS44Mi42NS0xLjQ2LDEuNDctMS40Ni41MywwLDEuMDMuMjksMS4yOS43NiwxLjc3LDMuMTksOS45NiwxNS40NCwzMS41LDE1LjQ0LDcuNjEsMCwxNC41NS0xLjc5LDIwLjc3LTUuMzMsNi4yMy0zLjU0LDExLjItOC43LDE0LjktMTUuNDcsMy42Ny02Ljc3LDUuNTMtMTQuNzYsNS41My0yMy45OXYtMi4zMWMwLTkuMzgtMS44OS0xNy4zNy01LjYyLTIzLjk5bC0uMDMtLjAzWk0xMzA1LjYyLDEyNC4wOWMwLDEwLjMxLTQuNzMsMzEuNDYtMzAuNSwzMS40Ni0yMi4zLDAtMjkuODItMTkuMDctMjkuODItMzIuNzJ2LTEuNjFjMC0xMy42NSw3LjUyLTMyLjcyLDI5LjgyLTMyLjcyLDI1Ljc3LDAsMzAuNSwyMS4xNSwzMC41LDMxLjQ2djQuMTNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTc0Ni4xNCw4MS41M2MtNi4yMy0zLjYtMTMuMS01LjQyLTIwLjYtNS40Mi0yMi4zMywwLTMwLjA2LDEyLjY4LTMxLjcsMTYuMDUtLjI0LjUtLjc2LjgyLTEuMzIuODJoLS4wOWMtLjgyLDAtMS40Ny0uNjQtMS40Ny0xLjQ2di0xMS42YzAtLjczLS41OS0xLjM1LTEuMzUtMS4zNWgtMTEuMDVjLS43MywwLTEuMzUuNTktMS4zNSwxLjM1djExOS44MmMwLC43My41OSwxLjM1LDEuMzUsMS4zNWgxMS40Yy43MywwLDEuMzUtLjU5LDEuMzUtMS4zNXYtNDYuNDNjMC0uODIuNjUtMS40NiwxLjQ3LTEuNDYuNTMsMCwxLjAzLjI5LDEuMjkuNzYsMS43NiwzLjE5LDkuOTYsMTUuNDQsMzEuNSwxNS40NCw3LjYxLDAsMTQuNTQtMS43OSwyMC43Ny01LjMzLDYuMjMtMy41NCwxMS4yLTguNywxNC45LTE1LjQ3LDMuNjctNi43Nyw1LjUyLTE0Ljc2LDUuNTItMjMuOTl2LTIuMzFjMC05LjM4LTEuODgtMTcuMzctNS42MS0yMy45OS0zLjczLTYuNjUtOC43My0xMS43OC0xNC45OC0xNS4zOGwtLjAzLS4wM1pNNzUyLjI4LDEyNC4wOWMwLDEwLjMxLTQuNzMsMzEuNDYtMzAuNSwzMS40Ni0yMi4zLDAtMjkuODItMTkuMDctMjkuODItMzIuNzJ2LTEuNjFjMC0xMy42NSw3LjUyLTMyLjcyLDI5LjgyLTMyLjcyLDI1Ljc3LDAsMzAuNSwyMS4xNSwzMC41LDMxLjQ2djQuMTNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTg2Ni41MiwxNTMuNTFoLTYuODVjLS45NywwLTEuNzMtLjc5LTEuNzMtMS43M2wuMTgtNDMuMThjMC0xMC40OS0zLjExLTE4LjYzLTkuMzQtMjQuNDMtNi4yMy01LjgtMTQuOTYtOC42Ny0yNi4yMS04LjY3LTcuMzIsMC0xMy41NSwxLjIzLTE4Ljc1LDMuNjYtNS4yLDIuNDYtOS4zNyw1LjY4LTEyLjQ5LDkuNjctMi44OCwzLjcyLTUuNTIsOC44NS02LjY0LDE0LjM1LS4xNS42Ny40MSwxLjI5LDEuMDksMS4yOWwxMS44NC0uMDljLjQ3LDAsLjg1LS4yOSwxLjAzLS43MywxLjU2LTQuNDIsMy45Ny04LjA2LDcuMjMtMTAuODcsMy45NC0zLjQsOS40Ni01LjEsMTYuNTEtNS4xczEyLjYsMS43OSwxNi4yNSw1LjM2YzMuNjQsMy41Nyw1LjQ2LDguNDcsNS40NiwxNC42OHY2LjQ0aC0yOS42MmMtNi4yMywwLTExLjg0LDEtMTYuODcsMi45Ni01LjAyLDEuOTYtOC45Niw0Ljg5LTExLjg0LDguNzYtMi44OCwzLjg3LTQuMzIsOC43OS00LjMyLDE0Ljc2czEuNDQsMTAuODEsNC4zMiwxNC44NWMyLjg4LDQuMDcsNi44Miw3LjE1LDExLjg0LDkuMzIsNS4wMywyLjE3LDEwLjU4LDMuMjIsMTYuNjksMy4yMnMxMS4wOC0uNzksMTQuOS0yLjRjMy44Mi0xLjYxLDYuODUtMy42Myw5LjA4LTYuMDksMi0yLjIsMy42MS00LjM0LDQuODgtNi4zOS4yNy0uNDQuNzEtLjY3LDEuMjEtLjY3LjczLDAsMS4zNS41MywxLjQxLDEuMjYuNjUsNi42Miw2LjIzLDExLjgxLDEzLjA1LDExLjgxaDcuN2MuNjIsMCwxLjA5LS41LDEuMDktMS4wOHYtOS44MWMwLS42Mi0uNS0xLjA4LTEuMDktMS4wOHYtLjA2Wk04NDQuMTMsMTI3LjU1YzAsOC45My0yLjYxLDE1LjkxLTcuODIsMjAuODYtNS4yLDQuOTUtMTEuOTksNy40NC0yMC4zOSw3LjQ0LTUuOTksMC0xMC44Ny0xLjM4LTE0LjYzLTQuMTNzLTUuNjctNi41Ni01LjY3LTExLjQ1LDEuODItOC41Niw1LjQ3LTExLjAyYzMuNjQtMi40Myw4LjI5LTMuNjYsMTMuOTMtMy42NmgyOS4wOXYxLjk2aC4wM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTIxMi41LDE1My41MWgtNC4zMmMtLjk3LDAtMS43My0uNzktMS43My0xLjczbC4xOC00My4xOGMwLTEwLjQ5LTMuMTItMTguNjMtOS4zNS0yNC40M3MtMTQuOTUtOC42Ny0yNi4yMS04LjY3Yy03LjMxLDAtMTMuNTQsMS4yMy0xOC43NywzLjY2LTUuMiwyLjQ2LTkuMzgsNS42OC0xMi40OSw5LjY3LTIuODgsMy43Mi01LjUyLDguODUtNi42NCwxNC4zNS0uMTUuNjcuNDEsMS4yOSwxLjA5LDEuMjlsMTEuODQtLjA5Yy40NywwLC44OC0uMjksMS4wMy0uNzMsMS41NS00LjQyLDMuOTYtOC4wNiw3LjIyLTEwLjg3LDMuOTQtMy40LDkuNDctNS4xLDE2LjUyLTUuMXMxMi42LDEuNzksMTYuMjUsNS4zNmMzLjY0LDMuNTcsNS40Niw4LjQ3LDUuNDYsMTQuNjh2Ni40NGgtMjkuNjJjLTYuMjMsMC0xMS44NCwxLTE2Ljg2LDIuOTYtNS4wMywxLjk2LTguOTYsNC44OS0xMS44NCw4Ljc2cy00LjMyLDguNzktNC4zMiwxNC43NiwxLjQ0LDEwLjgxLDQuMzIsMTQuODVjMi44OCw0LjA3LDYuODEsNy4xNSwxMS44NCw5LjMyLDUuMDIsMi4xNywxMC41OCwzLjIyLDE2LjY5LDMuMjJzMTEuMDctLjc5LDE0Ljg5LTIuNGMzLjgyLTEuNjEsNi44NS0zLjYzLDkuMDgtNi4wOSwyLTIuMiwzLjYyLTQuMzQsNC44OC02LjM5LjI3LS40NC43MS0uNjcsMS4yMS0uNjcuNzMsMCwxLjM1LjUzLDEuNDEsMS4yNi42NCw2LjYyLDYuMjMsMTEuODEsMTMuMDQsMTEuODFoNS4xN2MuNjIsMCwxLjA5LS41LDEuMDktMS4wOHYtOS44MWMwLS42Mi0uNS0xLjA4LTEuMDktMS4wOGwuMDMtLjA2Wk0xMTkyLjU4LDEyNy41NWMwLDguOTMtMi42MSwxNS45MS03LjgxLDIwLjg2LTUuMjEsNC45NS0xMS45OSw3LjQ0LTIwLjM3LDcuNDQtNS45OSwwLTEwLjg3LTEuMzgtMTQuNjMtNC4xM3MtNS42Ny02LjU2LTUuNjctMTEuNDUsMS44Mi04LjU2LDUuNDctMTEuMDJjMy42NC0yLjQzLDguMjgtMy42NiwxMy45Mi0zLjY2aDI5LjA5djEuOTZaIi8+CiAgICA8L2c+CiAgPC9nPgogIDxnIGNsYXNzPSJjbHMtNiI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy01IiBkPSJNNTA0LjUyLDEyNS40Yy40MSw2NS4xNS01NS40MiwxMjQuNjctMTIxLjk0LDEyNC44Mi0yNy4wMy43My01My41Ny02Ljk2LTc1LjI4LTIyLjU5LTQyLjU1LTMxLjAyLTUzLjA0LTg0LjY5LTExNi4zOS04OC44Ni0yMi41Ny0yLjU2LTQ3LjU0LDMuNDEtNjQuODUsMTcuMDEtMTMuMjIsOS40My0yNC4xNSwyMC4zOS0zOC41OCwyNi42NEM0OC43NiwxOTkuOS0uMTcsMTcxLjExLjc0LDEyNS4xNC0uMTEsNzkuMTcsNDguNjcsNTAuMzUsODcuNDIsNjcuODZjMTQuNDYsNi4yNiwyNS4zOSwxNy4yMSwzOC41OCwyNi42NCwxNy4zNCwxMy42LDQyLjI4LDE5LjU2LDY0Ljg1LDE3LjAxLDYzLjM4LTQuMTcsNzMuODQtNTcuODQsMTE2LjM5LTg4Ljg2QzMyOC45OSw2Ljk5LDM1NS41NS0uNjgsMzgyLjU1LjA2YzY2LjUyLjE1LDEyMi40MSw1OS42MywxMjEuOTQsMTI0Ljgydi41NmwuMDMtLjAzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0zMDQuNTEsMTI1LjdjLS4xOCw0Ni4yNCw0My44NCw4Mi4wMiw4OS4yNyw3Mi41LDQ4LjM5LTkuMjUsNTcuNjUtNjUuNDUsMTA3LjE5LTYzLjEzLDEwLjc4LjA5LDIyLjI0LDMuMzIsMzAuNTksOS4wNSw3LjE3LDQuNjcsMTIuNzIsMTAuMTYsMTkuOTIsMTMuNzIsMjMuMzksMTIuMTMsNTMuNi01LjY0LDUyLjgzLTMyLjk5LjQxLTI2LTI3LjkyLTQzLjY1LTUwLjk1LTMzLjI1LTEyLjI1LDUuNDYtMTkuODMsMTUuODYtMzMuMjYsMjAuMy0xNS4xMyw1LjI5LTMzLjY0LDQuMjktNDcuODctMy4xMS0yNS4wOS0xMy4wNy0zNi41Mi00MC4xLTYzLjQ0LTUyLjAyLTQ4LjMxLTIxLjU5LTEwNC44NywxNS42My0xMDQuMzEsNjcuODN2MS4xNWwuMDMtLjAzWiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+" alt="Patsnap">';
+function setLogo(el,white){el.innerHTML=white?LOGO_WHITE:LOGO_DARK;}
+
+var mem={};
+var store={
+  get:function(k){try{var v=localStorage.getItem(k);return v===null?mem[k]:v;}catch(e){return mem[k];}},
+  set:function(k,v){mem[k]=v;try{localStorage.setItem(k,v);}catch(e){}},
+  del:function(k){delete mem[k];try{localStorage.removeItem(k);}catch(e){}}
+};
+
+function renderCatalog(){
+  var host=document.getElementById('catalog');host.innerHTML='';
+  var cats=PRODUCT_GROUPS,totalActive=0;
+  cats.forEach(function(group){
+    var label=document.createElement('div');label.className='cat-label';label.textContent=group.label;host.appendChild(label);
+    var grid=document.createElement('div');grid.className='grid';
+    group.items.forEach(function(p){
+      var active=!!CURRICULUM[p.id];if(active)totalActive++;
+      var card=document.createElement('div');card.className='card '+(active?'active':'soon');
+      var sw=p.swatch||'var(--grad)';
+      card.innerHTML='<div class="swatch" style="background:'+sw+'"></div><h3>'+p.name+'</h3>'
+        +'<div class="foot">'
+        +(active?'<span class="go">Start &rarr;</span>':'<span class="badge soon">Coming soon</span>')
+        +'</div>';
+      if(active){card.addEventListener('click',function(){openModule(p.id);});}
+      grid.appendChild(card);
+    });
+    host.appendChild(grid);
+  });
+}
+
+var currentProduct=null;
+function openModule(pid){
+  currentProduct=pid;var p=PRODUCT_INDEX[pid];var data=CURRICULUM[pid];
+  document.getElementById('modTier').textContent=data.tier;
+  document.getElementById('modTitle').textContent=p.name;
+  document.getElementById('modLede').textContent=data.lede;
+  document.getElementById('helpCenter').href=data.helpCenter;
+  document.getElementById('webinarLink').href=data.webinar;
+  document.getElementById('advLink').href=data.advancedWebinar;
+  var steps=document.getElementById('steps');steps.innerHTML='';
+  data.steps.forEach(function(st,si){steps.appendChild(buildStep(pid,st,si));});
+  document.getElementById('storefront').classList.remove('show');
+  document.getElementById('module').classList.add('show');
+  document.getElementById('backBtn').style.display='inline-flex';
+  window.scrollTo(0,0);updateProgress();
+}
+function key(pid,si,ti){return 'patsnap.'+pid+'.'+si+'.'+ti;}
+
+function buildStep(pid,st,si){
+  var wrap=document.createElement('div');wrap.className='step';wrap.dataset.step=si;wrap.style.animationDelay=(si*0.05)+'s';
+  var head=document.createElement('div');head.className='step-head';
+  head.innerHTML='<div class="step-num">'+(si+1)+'</div>'
+    +'<div class="step-title"><h3>'+st.title+'</h3></div>'
+    +'<div class="step-meta"><span class="mini-count"></span>'
+    +'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>';
+  head.addEventListener('click',function(){wrap.classList.toggle('open');});
+  wrap.appendChild(head);
+  var body=document.createElement('div');body.className='step-body';
+  var tl=document.createElement('div');tl.innerHTML='';
+  st.tasks.forEach(function(t,ti){
+    var locked=t.premium&&CURRICULUM[pid].tier.toLowerCase().indexOf('standard')>-1;
+    var row=document.createElement('div');row.className='task'+(locked?' locked':'');
+    var id=key(pid,si,ti);var checked=store.get(id)==='1'&&!locked;
+    row.innerHTML='<input type="checkbox" id="'+id+'" '+(checked?'checked':'')+(locked?' disabled':'')+'>'
+      +'<label for="'+id+'">'+t.label+(t.ex?' <span class="ex">'+t.ex+'</span>':'')
+      +(locked?' <span class="lock-tag" title="Available on Analytics Premium">Premium</span>':'')+'</label>';
+    if(!locked){row.querySelector('input').addEventListener('change',function(e){store.set(id,e.target.checked?'1':'0');updateProgress();});}
+    tl.appendChild(row);
+  });
+  body.appendChild(tl);
+  if(CURRICULUM[pid].tier.toLowerCase().indexOf('standard')>-1 && st.tasks.some(function(t){return t.premium;})){
+    var up=document.createElement('div');up.className='upsell';
+    up.innerHTML='<b>On Standard?</b> Reports and Landscapes are Premium features \u2014 here\u2019s what they unlock: '
+      +'<a href="'+REPORTS_URL+'" target="_blank" rel="noopener">See an example Report</a> &nbsp;\u00b7&nbsp; '
+      +'<a href="'+LANDSCAPE_URL+'" target="_blank" rel="noopener">Landscape guide</a>'
+      +'<div class="upsell-note">📊 The example Report opens a <b>Patent Portfolio Report for Tesla</b>.</div>';
+    body.appendChild(up);
+  }
+  var resources=document.createElement('div');resources.className='resources';
+  resources.innerHTML=(st.tip?'<button type="button" class="res-icon tip-toggle" aria-expanded="false">💡 <span>Helpful tip</span></button>':'')
+    +'<a class="res-icon" href="'+st.article+'" target="_blank" rel="noopener">📄 <span>Read the guide</span></a>'
+    +(st.video?'<a class="res-icon" href="'+st.video+'" target="_blank" rel="noopener" title="Watch the video (2–3 min)">🎬 <span>Video</span></a>':'');
+  body.appendChild(resources);
+  if(st.tip){
+    var tip=document.createElement('div');tip.className='tip tip-panel';
+    tip.innerHTML='<div><b>Helpful tip — </b>'+st.tip+'</div>';
+    body.appendChild(tip);
+    var tb=resources.querySelector('.tip-toggle');
+    tb.addEventListener('click',function(){var open=tip.classList.toggle('show');tb.setAttribute('aria-expanded',open?'true':'false');tb.classList.toggle('active',open);});
+  }
+  if(st.quiz){
+    var quiz=document.createElement('div');quiz.className='quiz';
+    var opts=(st.quiz.options||[]).map(function(o,oi){return '<button type="button" class="opt" data-i="'+oi+'">'+o+'</button>';}).join('');
+    quiz.innerHTML='<button type="button" class="q-toggle"><span class="qmark">Q</span> Click to test your knowledge</button>'
+      +'<div class="q-content"><div class="q"><span class="qmark">Q</span><span>'+st.quiz.q+'</span></div>'
+      +'<div class="opts">'+opts+'</div><div class="answer"></div></div>';
+    var qToggle=quiz.querySelector('.q-toggle');var qContent=quiz.querySelector('.q-content');
+    qToggle.addEventListener('click',function(){qContent.classList.add('show');qToggle.style.display='none';});
+    var ans=quiz.querySelector('.answer');var answered=false;
+    quiz.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(answered)return;answered=true;
+        var pick=+b.dataset.i,cor=st.quiz.correct;
+        quiz.querySelectorAll('.opt').forEach(function(o,oi){o.classList.add('done');if(oi===cor){o.classList.add('correct');}else if(oi===pick){o.classList.add('wrong');}});
+        ans.innerHTML='<b>'+(pick===cor?'Correct! ':'Not quite. ')+'</b>'+st.quiz.a;
+        ans.classList.add('show');
+      });
+    });
+    body.appendChild(quiz);
+  }
+  wrap.appendChild(body);return wrap;
+}
+
+function updateProgress(){
+  var pid=currentProduct,data=CURRICULUM[pid];var total=0,done=0;
+  var chain=document.getElementById('chain');chain.innerHTML='';
+  document.querySelectorAll('#steps .step').forEach(function(stepEl,si){
+    var st=data.steps[si];var sTotal=0,sDone=0;
+    st.tasks.forEach(function(t,ti){
+      var locked=t.premium&&data.tier.toLowerCase().indexOf('standard')>-1;if(locked)return;
+      sTotal++;total++;if(store.get(key(pid,si,ti))==='1'){sDone++;done++;}
+    });
+    stepEl.classList.toggle('complete',sTotal>0&&sDone===sTotal);
+    var mc=stepEl.querySelector('.mini-count');if(mc)mc.textContent=sDone+'/'+sTotal;
+    if(si>0){var lk=document.createElement('div');lk.className='link'+(sDone===sTotal&&sTotal>0?' done':'');chain.appendChild(lk);}
+    var node=document.createElement('div');
+    node.className='node'+(sTotal>0&&sDone===sTotal?' done':(sDone>0?' partial':''));
+    node.textContent=(si+1);node.title=st.title;
+    node.addEventListener('click',function(){var target=document.querySelectorAll('#steps .step')[si];target.classList.add('open');target.scrollIntoView({behavior:'smooth',block:'center'});});
+    chain.appendChild(node);
+  });
+  var pct=total?Math.round(done/total*100):0;
+  document.getElementById('pctDone').textContent=pct+'%';
+  document.getElementById('tasksDone').textContent=done;
+  document.getElementById('tasksTotal').textContent=total;
+  document.getElementById('completion').classList.toggle('show',total>0&&done===total);
+}
+
+document.getElementById('backBtn').addEventListener('click',function(){
+  document.getElementById('module').classList.remove('show');
+  document.getElementById('storefront').classList.add('show');
+  this.style.display='none';window.scrollTo(0,0);
+});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  if(!confirm('Clear your saved progress for this product?'))return;
+  var pid=currentProduct,data=CURRICULUM[pid];
+  data.steps.forEach(function(st,si){st.tasks.forEach(function(t,ti){store.del(key(pid,si,ti));});});
+  document.querySelectorAll('#steps input[type=checkbox]').forEach(function(c){c.checked=false;});
+  updateProgress();
+});
+
+/* ===== STOREFRONT (Analytics only) ===== */
+var PRODUCT_GROUPS=[
+  {label:'Analytics', items:[
+    {id:'analytics-premium', name:'Analytics Premium', swatch:'var(--grad)',
+     desc:'Full patent search & analytics, including Reports and Landscapes.'},
+    {id:'analytics-standard', name:'Analytics Standard', swatch:'linear-gradient(135deg,#0A3DFF,#599DFE)',
+     desc:'Core patent search, filtering, collaboration and custom analysis.'}
+  ]}
+];
+var PRODUCT_INDEX={};
+PRODUCT_GROUPS.forEach(function(g){g.items.forEach(function(p){PRODUCT_INDEX[p.id]=p;});});
+
+/* ===== ANALYTICS help + video links (real Help Center URLs) ===== */
+var HELP_HOME='https://help.patsnap.com/hc/en-us';
+var WEBINAR='https://www.patsnap.com/webinars/';
+var ADVANCED='https://help.patsnap.com/hc/en-us/categories/8489506174877-Analytics';  /* -> swap for the Advanced Webinars page */
+var VIDEOS='https://help.patsnap.com/hc/en-us/categories/8489506174877-Analytics';    /* stand-in for steps without a specific Video Guide yet */
+var REPORTS_URL='https://insights.patsnap.com/#/report/9100c7a8168a4432acb87945f03b9149/company_overview?shareId=3589b0d21fbd4a9f9880d7a58883d4f0';
+var LANDSCAPE_URL='https://help.patsnap.com/hc/en-us/articles/115000409785-How-can-Landscape-be-used-for-different-tasks';
+
+var ANALYTICS_STEPS=[
+  {
+    title:'Log in &amp; access', summary:'Get into Patsnap and open Analytics.',
+    tasks:[
+      {label:'Log in to Patsnap', ex:'using the link in your welcome email'},
+      {label:'Open Analytics', ex:'via the 9-grid menu in the top-right corner'}
+    ],
+    tip:'Can\u2019t log in? Email <a href="mailto:help@patsnap.com">help@patsnap.com</a> for any product related issues and we\u2019ll sort it out.',
+    article:'https://help.patsnap.com/hc/en-us/articles/4406588058513-Home-Page',
+    video:'https://help.patsnap.com/hc/en-us/articles/35174294454941-Homepage',
+    homework:'Log in, open Analytics, and bookmark the page so it\u2019s one click away tomorrow.',
+    quiz:{q:'Where do you switch between Patsnap products like Analytics, Bio and Chemical?',
+          options:['The Settings menu', 'The Help Center', 'The 9-grid (app switcher) in the top-right corner', 'The left navigation sidebar'], correct:2,
+          a:'The 9-grid (app switcher) in the top-right corner of the screen.'}
+  },
+  {
+    title:'Run your first search', summary:'Three ways to search — try each one.',
+    tasks:[
+      {label:'Simple Search', ex:'a patent number, e.g. US12277954B2'},
+      {label:'Field Search', ex:'keywords and/or company names'},
+      {label:'Semantic Search', ex:'paste a paragraph describing your technology'}
+    ],
+    tip:'Searching is iterative. Run a query, scan the results, then refine the wording — you rarely get the perfect set on the first try.',
+    article:'https://help.patsnap.com/hc/en-us/articles/360006935797-Part-1-Searching-in-Patsnap',
+    video:'https://help.patsnap.com/hc/en-us/articles/35174310514973-Simple-Boolean-Search',
+    homework:'Pick a technology relevant to your work and run all three search types for it. Note how the result counts differ.',
+    quiz:{q:'You have a written description of an invention but no good keywords yet. Which search type fits best?',
+          options:['Field Search (keywords)', 'Semantic Search', 'Simple Search (patent number)', 'A Legal Status filter'], correct:1,
+          a:'Semantic Search — paste the paragraph and let Patsnap surface conceptually similar patents.'}
+  },
+  {
+    title:'Apply filters to your results', summary:'Narrow a broad result set down to what matters.',
+    tasks:[
+      {label:'Legal Status', ex:'e.g. refine to Active / Granted'},
+      {label:'Authority', ex:'e.g. refine to US'},
+      {label:'Application year', ex:'e.g. refine to 2025 and 2026'}
+    ],
+    tip:'Ungroup your results before applying any filters. This ensures your filters are applied to each document separately. Then, you can re-group.',
+    article:'https://help.patsnap.com/hc/en-us/articles/360006996318-Part-2-The-Results-Screen',
+    video:'https://help.patsnap.com/hc/en-us/articles/35174356419485-Results-Page',
+    homework:'Take your broadest search from Step 2 and apply two filters. Watch how the result count drops.',
+    quiz:{q:'If you do not see the filter you need, where should you go?',
+          options:['There are no other filters — what you see is all there is', 'Email support to add the filter for you', 'The “More Filters” button', 'Scroll through every result by hand instead'], correct:2,
+          a:'The “More Filters” button opens the full list of filters when the one you need isn’t shown by default.'}
+  },
+  {
+    title:'Save &amp; organize', summary:'Keep your work in a Workspace so it\u2019s there next time.',
+    tasks:[
+      {label:'Create a New Workspace'},
+      {label:'Enable Automatic Updates', ex:'not available for Semantic Searches'},
+      {label:'Save results to a folder'}
+    ],
+    tip:'Want to see where two queries overlap? Create a <b>calculation folder</b> in the Workspace to compare result sets.',
+    article:'https://help.patsnap.com/hc/en-us/articles/360007042777-Part-4-Workspaces-Working-Collaboratively',
+    video:'https://help.patsnap.com/hc/en-us/articles/35174449698717-Workspaces',
+    homework:'Create a Workspace, save one query into a folder, and turn on Automatic Updates for it.',
+    quiz:{q:'When you save your search, the option for generating an automatically updating workspace is not there. Why?',
+          options:['You haven’t saved the query to a folder yet', 'Your Workspace is full', 'You need a Premium plan', 'It’s a Semantic Search — automatic updates aren’t supported'], correct:3,
+          a:'Your query is a Semantic Search — automatic updates aren\u2019t supported for that search type.'}
+  },
+  {
+    title:'Read your patents', summary:'Get to the substance of a patent, fast.',
+    tasks:[
+      {label:'Review AI Summaries'},
+      {label:'Explore the Claims'},
+      {label:'Use Smart Image in Dual View'}
+    ],
+    tip:'Use the highlighter tool to make your keywords jump out across the full text.',
+    article:'https://help.patsnap.com/hc/en-us/articles/360007026418-Part-3-Patent-View',
+    video:'https://help.patsnap.com/hc/en-us/articles/35174392496797-Patent-View-Page',
+    homework:'Open one patent, read the AI Summary, then check it against Claim 1. Do they line up?',
+    quiz:{q:'What\u2019s the quickest way to understand what a patent covers before reading the full text?',
+          options:['The list of cited references', 'The AI Summary', 'Reading every claim in order', 'The legal status'], correct:1,
+          a:'The AI Summary — it gives you the gist in seconds, then you can dig into the claims.'}
+  },
+  {
+    title:'Collaborate', summary:'Bring your team into the same Workspace.',
+    tasks:[
+      {label:'Share your Workspace with colleagues'},
+      {label:'Add comments or custom fields'},
+      {label:'Share via the \u201cPublic\u201d tab', ex:'with someone who doesn\u2019t have Patsnap'}
+    ],
+    tip:'Tailor what everyone sees with <b>Set Field Display</b> — show only the columns your team cares about.',
+    article:'https://help.patsnap.com/hc/en-us/sections/18940205779997-Sharing',
+    video:'https://help.patsnap.com/hc/en-us/articles/35174449698717-Workspaces',
+    homework:'Share a Workspace with a teammate and leave one comment on a patent for them to review.',
+    quiz:{q:'You need to send results to a stakeholder who doesn\u2019t have a Patsnap seat. How?',
+          options:['Share it via the “Public” tab', 'Forward them your login', 'Email them a screenshot', 'Add them as a comment'], correct:0,
+          a:'Use the \u201cPublic\u201d tab to share the Workspace with someone outside Patsnap.'}
+  },
+  {
+    title:'Stay in the know', summary:'Let alerts bring the new results to you.',
+    tasks:[
+      {label:'Set an email alert for a company portfolio query'},
+      {label:'Set an email alert for a technology keyword query'}
+    ],
+    tip:'Adjust your view type &amp; row height within the <b>“View Settings”</b> tab.',
+    article:'https://help.patsnap.com/hc/en-us/sections/18941145131677-Tracking-Monitoring',
+    video:'https://help.patsnap.com/hc/en-us/articles/36721434393501-Email-Alerts',
+    homework:'Set up one company-portfolio alert and one technology-keyword alert from inside a Workspace.',
+    quiz:{q:'How do you know your folder has automatic updates set up?',
+          options:['The folder name is shown in bold', 'A red dot appears on the folder', 'A rotating clock icon appears beside the folder name', 'The folder sits at the top of the list'], correct:2,
+          a:'If there’s a rotating clock icon beside the folder name, that folder is set to update automatically — a static folder has no clock icon.'}
+  },
+  {
+    title:'Charts &amp; graphs', summary:'Turn a result set into a story for stakeholders.',
+    tasks:[
+      {label:'Launch Custom Analysis'},
+      {label:'Generate a Report', premium:true},
+      {label:'Generate a Landscape', premium:true}
+    ],
+    tip:'A single chart of top assignees or filing trends often lands harder with leadership than a list of patents.',
+    article:'https://help.patsnap.com/hc/en-us/articles/360000706657-Results-Analysis-101',
+    video:'',
+    homework:'Build a Custom Analysis chart of the top assignees in your saved query. (Premium: then generate a one-page Landscape on it.)',
+    quiz:{q:'Where would you go for an automatically generated set of visuals about your data?',
+          options:['Run a Simple Search', 'Generate a Report', 'Open the 9-grid menu', 'Set up an email alert'], correct:1,
+          a:'Generate a Report — it builds a ready-made set of charts and analysis from your results (a Premium feature).'}
+  }
+];
+
+var CURRICULUM={
+  'analytics-premium':{
+    tier:'Analytics · Premium',
+    lede:'Learn Patsnap in 8 easy steps.',
+    helpCenter:HELP_HOME, webinar:WEBINAR, advancedWebinar:ADVANCED,
+    steps:ANALYTICS_STEPS
+  },
+  'analytics-standard':{
+    tier:'Analytics · Standard',
+    lede:'Learn Patsnap in 8 easy steps.',
+    helpCenter:HELP_HOME, webinar:WEBINAR, advancedWebinar:ADVANCED,
+    steps:ANALYTICS_STEPS
+  }
+};
+
+setLogo(document.getElementById('brandLogo'));
+setLogo(document.getElementById('footLogo'),true);
+renderCatalog();
+</script>
+</body>
+</html>
